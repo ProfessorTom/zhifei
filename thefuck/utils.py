@@ -6,6 +6,7 @@ import shelve
 import sys
 import time
 import six
+import sys
 from decorator import decorator
 from difflib import get_close_matches as difflib_get_close_matches
 from functools import wraps
@@ -144,7 +145,6 @@ def get_all_executables():
             return fallback
 
     cache_path = _get_executables_cache_path()
-    # Respect the test-suite cache switch so tests always scan PATH.
     use_cache = not cache.disabled
     if use_cache:
         try:
@@ -156,23 +156,21 @@ def get_all_executables():
             pass
 
     tf_alias = get_alias()
-    try:
-        from . import const as _const
-        tf_entry_points = (['thefuck', tf_alias]
-                           + list(_const.DEFAULT_EXTRA_ALIASES))
-    except Exception:
-        tf_entry_points = ['thefuck', tf_alias]
+    tf_entry_points = ['thefuck', 'fuck']
+
+    win32 = sys.platform.startswith('win')
+    paths = os.environ.get('PATH', '')
+    paths = paths.split(';') if win32 else paths.split(':')
 
     bins = [exe.name.decode('utf8') if six.PY2 else exe.name
-            for path in os.environ.get('PATH', '').split(os.pathsep)
-            if include_path_in_search(path)
+            for path in paths
+            if include_path_in_search(path)          # keep the filter if you still want it
             for exe in _safe(lambda: list(Path(path).iterdir()), [])
             if not _safe(exe.is_dir, True)
             and exe.name not in tf_entry_points]
     aliases = [alias.decode('utf8') if six.PY2 else alias
                for alias in shell.get_aliases() if alias != tf_alias]
 
-    win32 = sys.platform.startswith('win')
     if win32:
         bins += [exe[:-4] for exe in bins if exe.endswith(".exe")]
 
