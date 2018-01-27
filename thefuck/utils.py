@@ -158,19 +158,16 @@ def get_all_executables():
     tf_alias = get_alias()
     tf_entry_points = ['thefuck', 'fuck']
 
-    win32 = sys.platform.startswith('win')
-    paths = os.environ.get('PATH', '')
-    paths = paths.split(';') if win32 else paths.split(':')
-
     bins = [exe.name.decode('utf8') if six.PY2 else exe.name
-            for path in paths
-            if include_path_in_search(path)          # keep the filter if you still want it
+            for path in os.environ.get('PATH', '').split(os.pathsep)
+            if include_path_in_search(path)
             for exe in _safe(lambda: list(Path(path).iterdir()), [])
             if not _safe(exe.is_dir, True)
             and exe.name not in tf_entry_points]
     aliases = [alias.decode('utf8') if six.PY2 else alias
                for alias in shell.get_aliases() if alias != tf_alias]
 
+    win32 = sys.platform.startswith('win')
     if win32:
         bins += [exe[:-4] for exe in bins if exe.endswith(".exe")]
 
