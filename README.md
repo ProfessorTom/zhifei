@@ -1,6 +1,8 @@
-# The Fuck — Revival
+# 知非 (Zhifei)
 
 **A community revival of [nvbn/thefuck](https://github.com/nvbn/thefuck) — where the community's fixes finally merge.**
+
+> The name *Zhifei* (知非) comes from the ancient Chinese sage Qu Boyu: "at fifty, I knew the wrongs of my forty-nine years." To know one's errors and correct them — that is exactly what this tool does, one command at a time.
 
 > TheFuck corrects your previous console command when you mistype it. It was one of the most beloved CLI tools ever made (98k+ stars) — and then it stopped installing: the last PyPI release shipped in **January 2022**, and current Python (3.12+) can no longer run it. Meanwhile the community kept filing fixes: **156 open pull requests**, the oldest since 2017, 24 of them in the last six months alone. This fork exists to land them.
 

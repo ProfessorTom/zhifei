@@ -1,6 +1,6 @@
 # Acknowledgments
 
-This revival exists because **533 people** built here before the lights went out.
+This revival — **Zhifei (知非)**, named for the sage Qu Boyu, who "at fifty knew the wrongs of his forty-nine years": to know one's errors and correct them — exists because **533 people** built here before the lights went out.
 
 The upstream repository — [nvbn/thefuck](https://github.com/nvbn/thefuck) — collected **156 open pull requests and 316 open issues** with no merge since 2024-01-25, and no release since January 2022. The community kept showing up; the maintainer didn't. Every name below is part of this fork's DNA.
 
