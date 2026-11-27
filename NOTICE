@@ -1,0 +1,12 @@
+This project is a community revival fork of The Fuck by Vladimir Iakovlev
+(https://github.com/nvbn/thefuck), last upstream commit on the main branch
+2024-01-25. It is published as a revival fork — the revival name is set by
+its sponsors and recorded in the absorption ledger.
+
+The original work is licensed under the MIT License (Copyright (c) 2015-2022
+Vladimir Iakovlev), preserved unchanged in the LICENSE.md file. This fork is
+distributed under the same MIT terms. All absorbed community contributions
+are credited in ACKNOWLEDGMENTS.md and mapped to their source in
+docs/ABSORPTION-LEDGER.md.
+
+This fork is not affiliated with or endorsed by Vladimir Iakovlev.
