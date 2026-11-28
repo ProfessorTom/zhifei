@@ -12,7 +12,7 @@ def isfile(mocker):
 
 
 @pytest.fixture
-def history_lines(mocker, isfile):
+def history_lines(mocker):
     def aux(lines):
         mock = mocker.patch('io.open')
         mock.return_value.__enter__ \
