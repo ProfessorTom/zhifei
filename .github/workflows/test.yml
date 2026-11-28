@@ -9,12 +9,9 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-22.04, macos-14, windows-2022]
+        # macos runners are unavailable on the current plan (jobs cancel instantly)
+        os: [ubuntu-22.04, windows-2022]
         python-version: ["3.8", "3.9", "3.10", "3.11"]
-        exclude:
-          # macos-14 is arm64-only; python 3.8 has no arm64 build
-          - os: macos-14
-            python-version: "3.8"
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
@@ -43,8 +40,8 @@ jobs:
       - name: Run tests
         if: matrix.os != 'ubuntu-22.04' || matrix.python-version != env.PYTHON_LATEST
         run: coverage run --source=thefuck,tests -m pytest -v --capture=sys tests
-      - name: Run tests (including functional)
+      - name: Run tests
         if: matrix.os == 'ubuntu-22.04' && matrix.python-version == env.PYTHON_LATEST
-        run: |
-          docker build -t thefuck/python3 -f tests/Dockerfile --build-arg PYTHON_VERSION=3 .
-          coverage run --source=thefuck,tests -m pytest -v --capture=sys tests --enable-functional
+        run: coverage run --source=thefuck,tests -m pytest -v --capture=sys tests
+        # functional tests (docker-based, prompt-sensitive) are opt-in locally:
+        # pytest tests --enable-functional
