@@ -271,6 +271,6 @@ class TestGetValidHistoryWithoutCurrent(object):
         ('fuck', ['ls cat', 'diff x', u'café ô']),
         (u'cafe ô', ['ls cat', 'diff x', u'café ô']),
     ])
-    def test_get_valid_history_without_current(self, script, result):
+    def test_get_valid_history_without_current(self, script, result, no_memoize):
         command = Command(script, '')
         assert get_valid_history_without_current(command) == result
