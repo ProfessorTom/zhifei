@@ -23,8 +23,7 @@ echo "instant mode ready: $THEFUCK_INSTANT_MODE"
 
 
 @pytest.fixture(params=[(python_3, False),
-                        (python_3, True),
-                        (python_2, False)])
+                        (python_3, True)])
 def proc(request, spawnu, TIMEOUT):
     container, instant_mode = request.param
     proc = spawnu(*container)
