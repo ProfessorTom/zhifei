@@ -1,5 +1,8 @@
 # 知非 (Zhifei)
 
+![upstream](https://github.com/nvbn/thefuck) · license `MIT` · community preservation fork
+
+
 **A community revival of [nvbn/thefuck](https://github.com/nvbn/thefuck) — where the community's fixes finally merge.**
 
 > The name *Zhifei* (知非) comes from the ancient Chinese sage Qu Boyu: "at fifty, I knew the wrongs of my forty-nine years." To know one's errors and correct them — that is exactly what this tool does, one command at a time.

@@ -1,0 +1,34 @@
+# 知非 (Zhifei)
+
+> Zhifei (知非) — a community revival of The Fuck: named for the sage Qu Boyu, "at fifty, knew the wrongs of forty-nine years." Where the community's 156 unmerged fixes finally merge.
+
+## About
+
+- Upstream project: https://github.com/nvbn/thefuck
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: MIT (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- docs/
+- scripts/
+- tests/
+- thefuck/
+
+## Key files
+- .editorconfig
+- .gitignore
+- .nfs000000000da2295e003ba4ae
+- .nfs000000000da22977003ba4b6
+- ACKNOWLEDGMENTS.md
+- CONTRIBUTING.md
+- LICENSE.md
+- MANIFEST.in
+- NOTICE
+- README.md
