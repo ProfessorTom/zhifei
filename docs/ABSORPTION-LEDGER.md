@@ -32,6 +32,41 @@
 | #1637（ViktorBystrov72） | split_command 用占位符保护转义空格，问号字面量不再被破坏 | ✅ 已吸收（2026-12-01） | thefuck/shells/generic.py + 测试 |
 | #1281（scorphus） | pacman_not_found 加 sudo_support/for_app 装饰器，非包管理器命令不再误触发 | ✅ 已吸收（2026-12-01） | thefuck/rules/pacman_not_found.py + 测试 |
 | #1013（brahamdelam） | missing_space_before_subcommand 返回全部候选命令（与 #1020 单字符过滤合并） | ✅ 已吸收（2026-12-01） | thefuck/rules/missing_space_before_subcommand.py |
+| #948（abramzog） | 新规则 rbenv_install：rbenv 缺版本提示补 install | ✅ 已吸收（2026-12-01） | thefuck/rules/rbenv_install.py + 测试 |
+| #992（riley-martine） | 新规则 edit_filename：编辑器文件名打错提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/edit_filename.py + 测试 |
+| #1060（cjoshmartin） | 新规则 apt_unable_to_locate：apt 找不到包时提示 apt update | ✅ 已吸收（2026-12-01） | thefuck/rules/apt_unable_to_locate.py + 测试 |
+| #1082（ronandoolan2） | 新规则 gcloud_cli：gcloud 命令纠错 | ✅ 已吸收（2026-12-01） | thefuck/rules/gcloud_cli.py + 测试 |
+| #1102（soraxas） | 新规则 docker_daemon_not_running：Docker 守护进程未启动提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/docker_daemon_not_running.py + 测试 |
+| #1114（earboxer） | 新规则 pamac_invalid_operation：pamac 操作纠错 | ✅ 已吸收（2026-12-01） | thefuck/rules/pamac_invalid_operation.py + 测试 |
+| #1115（KartikSoneji） | 新规则 npx_add_npx_to_command：直接跑包命令补 npx | ✅ 已吸收（2026-12-01） | thefuck/rules/npx_add_npx_to_command.py + 测试 |
+| #1121（SuperSandro2000） | apt_get 导入 Debian CommandNotFound 系统包 | ✅ 已吸收（2026-12-01） | thefuck/rules/apt_get.py |
+| #1122（roopeshvs） | 新规则 version：版本查询命令打错提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/version.py + 测试 |
+| #1155（Armaxxx） | brew_cask_dependency 支持 reinstall 建议（原 PR and/or 笔误按意图修复） | ✅ 已吸收（2026-12-01） | thefuck/rules/brew_cask_dependency.py |
+| #1243（mutoo） | 新规则 ping：ping 输出 typo 纠错 | ✅ 已吸收（2026-12-01） | thefuck/rules/ping.py + 测试 |
+| #1244（saiwing-yeung） | 新规则 restic_typo：restic 命令纠错 | ✅ 已吸收（2026-12-01） | thefuck/rules/restic_typo.py + 测试 |
+| #1289（andrewhuston） | 新规则 makefile：make 目标不存在提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/makefile.py + 测试 |
+| #1343（deepyaman） | 新规则 kedro_no_such_command（同 PR 修 fab_command_not_found） | ✅ 已吸收（2026-12-01） | thefuck/rules/kedro_no_such_command.py、fab_command_not_found.py + 测试 |
+| #1347（alanzhao1） | 新规则 ninja：ninja 目标名纠错 | ✅ 已吸收（2026-12-01） | thefuck/rules/ninja.py + 测试 |
+| #1351（iFreilicht） | 新规则 terraform_init_upgrade：init -upgrade 提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/terraform_init_upgrade.py + 测试 |
+| #1363（XieGuochao，同题 #1365 取此实现） | 新规则 chatgpt：GPT 建议默认关闭 | ✅ 已吸收（2026-12-01） | thefuck/rules/chatgpt.py + 测试 |
+| #1373（FireFragment） | 新规则 cd_quotes：路径含空格补引号 | ✅ 已吸收（2026-12-01） | thefuck/rules/cd_quotes.py + 测试 |
+| #1378（Jiarong-Zhang） | 新规则 mdt：mdt 命令纠错 | ✅ 已吸收（2026-12-01） | thefuck/rules/mdt.py + 测试 |
+| #1388（ryudonghyun123，同题 #1387 取此实现） | git 无前缀系列 9 规则（commit/status/checkout/add/init/merge/push） | ✅ 已吸收（2026-12-01） | thefuck/rules/git-*.py、git_*.py + 测试 |
+| #1393（thenbe） | 新规则 nix_shell：nix-shell 误进 nix-shell 提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/nix_shell.py + 测试 |
+| #1417（Silambarasa） | 新规则 install_packages：apt-get install 拼写提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/install_packages.py + 测试 |
+| #1426（pixel365） | brew_unknown_command 补全 brew 命令清单 | ✅ 已吸收（2026-12-01） | thefuck/rules/brew_unknown_command.py |
+| #1429（preetham1239） | git_not_command 补非常见 typo | ✅ 已吸收（2026-12-01） | thefuck/rules/git_not_command.py |
+| #1442（afresquet） | 新增 Nushell shell 支持 | ✅ 已吸收（2026-12-01） | thefuck/shells/nushell.py、shells/__init__.py |
+| #1514（xela-zone，同题 #1255 取此实现） | pacman_not_found/pacman 支持 paru | ✅ 已吸收（2026-12-01） | thefuck/rules/pacman_not_found.py、specific/archlinux.py + 测试 |
+| #1553（aahspaghetticode） | 新规则 pip_externally_managed：PEP 668 环境提示 --break-system-packages | ✅ 已吸收（2026-12-01） | thefuck/rules/pip_externally_managed.py + 测试 |
+| #1615（SahilPandit590） | no_command 归一化可执行名（.exe 剥离）+ 短名优先（gitr→git） | ✅ 已吸收（2026-12-01） | thefuck/rules/no_command.py |
+| #1624（LeonFedotov） | 新规则 xcode_license：Xcode 许可提示 | ✅ 已吸收（2026-12-01） | thefuck/rules/xcode_license.py + 测试 |
+| #1626（Acostahack123） | 新规则 smart_command_suggestion：智能命令建议 | ✅ 已吸收（2026-12-01） | thefuck/rules/smart_command_suggestion.py + 测试 |
+| #734（natesholland，同题 #1634 覆盖其场景） | shit 触发词专用提示语 | ✅ 已吸收（2026-12-01，由 #1634 覆盖） | thefuck/ui.py（#1634 实现含 shit） |
+| #736（Epse） | `fuck off` 触发 KTHXBAI（原 PR 位置参数抢占解析，按意图改 command 首词判定） | ✅ 已吸收（2026-12-01） | thefuck/argument_parser.py、entrypoints/main.py |
+| #1634（9M2PJU） | 多触发词体系（MY/EN 额外 alias + 环境变量覆盖 + 一键安装脚本） | ✅ 已吸收（2026-12-01） | thefuck/const.py、entrypoints/alias.py、fix_command.py、shells/generic.py、ui.py、utils.py、install-oneliner.sh |
+| #883（tobibechtold） | git_log：git lock 误敲提示 git log | ✅ 已吸收（2026-12-01） | thefuck/rules/git_log.py |
+| #887（payton） | 新规则 stackoverflow：终端内查错误消息 | ✅ 已吸收（2026-12-01） | thefuck/rules/stackoverflow.py + 测试 |
 
 ## Publication record (append-only)
 
@@ -40,3 +75,4 @@
 - **2026-12-01** — 首批吸收落码（宗源令「首批修复合并后带实据回帖」）：按分诊矩阵优先级落地 22 个 PR——Python 3.12+ 兼容簇 19 PR（distutils.spawn → shutil.which，一处最优实现覆盖全簇，逐 PR 署名入注释）＋安全修复 3 PR（#988 rm / 确认防护、#1020 自我保护双落点、#1639 dirty_unzip/dirty_untar 越目录防护）。全量回归 1887 passed / 16 skipped（tests/，排除 functional）。README 规则清单补 uninstall_thefuck。回应上游 #1640 的共建与发布之问：回帖附本账本与提交链接为凭。
 - **2026-12-01** — 第二批安全修复吸收（宗源令「继续吸收下一批安全修复」）：落地 12 个 PR——#1093 zsh eval 引号、#1355 nounset 兼容（format 转义 `${{…}}`）、#1551 bash 空 alias value 防护（zsh 同步补齐）、#1353 git_branch_delete `--delete`、#1367 npm_missing_script 引号匹配、#1470 chmod_x 非相对路径（expanduser；PR 与原测试矛盾处按新行为适配测试）、#1412 which 路径 strip、#1539 BrokenPipeError 包装、#1562 非 TTY getch + `_is_interactive()`（测试补交互 mock）、#1600 rerun AccessDenied 防护、#1614 sudo `shell.and_` 操作符（同题 #1607 取 #1614，两人署名）。全量回归 1887 passed / 16 skipped。
 - **2026-12-01** — 第三批安全修复吸收（宗源令「继续吸收下一批安全修复」）：落地 12 个 PR，安全桶 28 PR 全部收口——#1007 composer 双规则重写（CommandNotFoundException 判定 + 新增 composer_not_package）、#1537 win32 编码警告抑制（Linux 条件跳过）、#1295 新规则 tar_missed_argument、#1258 fish 历史 XDG 化（utils 抽出 cache_dir/data_dir）、#1362 git 默认分支改远端探测、#1006 新规则 su 回退、#777 PATH os.pathsep + win32 .exe 剥离、#1103 新规则 rm（uninstall→rm，原 PR 语法错误修复落码）、#1636 man section 数字误改修正、#1637 split_command 问号字面量保护、#1281 pacman_not_found 装饰器防误触发、#1013 missing_space 多候选（与 #1020 单字符过滤合并）。全量回归 1949 passed / 17 skipped。
+- **2026-12-01** — 第四批新规则吸收（宗源令「继续吸收新规则批次」）：新规则桶 39 PR 全部收口（含 3 组同题去重：paru 取 #1514、GPT 取 #1363、git 无前缀系列取 #1388；#734 由 #1634 覆盖）。新增规则 26 个（rbenv_install/edit_filename/apt_unable_to_locate/gcloud_cli/docker_daemon_not_running/pamac_invalid_operation/npx_add_npx_to_command/version/ping/restic_typo/makefile/kedro_no_such_command/ninja/terraform_init_upgrade/chatgpt/cd_quotes/mdt/git 无前缀系列 9 件/nix_shell/install_packages/pip_externally_managed/xcode_license/smart_command_suggestion/stackoverflow/git_log 提示），修改 7 处（apt_get CommandNotFound、brew_cask_dependency reinstall（and/or 笔误按意图修复）、brew_unknown_command 清单、git_not_command typo、no_command 归一化短名优先、pacman paru、Nushell shell 支持），触发词体系 1 套（#1634 多 alias + #736 fuck off，原 PR 位置参数缺陷按意图改 command 首词判定）。README 规则清单补 34 条。全量回归 2134 passed / 19 skipped。
