@@ -28,4 +28,4 @@ def test_not_match(script):
     ('npminstall webpack', 'npm install webpack'),
     ('watchls', 'watch ls')])
 def test_get_new_command(script, result):
-    assert get_new_command(Command(script, '')) == result
+    assert get_new_command(Command(script, '')) == [result]

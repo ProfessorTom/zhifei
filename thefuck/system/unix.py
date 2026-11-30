@@ -3,7 +3,11 @@ import sys
 import tty
 import termios
 import colorama
-from distutils.spawn import find_executable
+# distutils.spawn was removed in Python 3.12; shutil.which is the drop-in
+# replacement. Absorbs the Python 3.12 compatibility cluster:
+# #1180 #1247 #1359 #1404 #1465 #1475 #1479 #1483 #1487 #1497 #1499
+# #1516 #1525 #1534 #1555 #1569 #1580 #1610 #1619
+from shutil import which as find_executable
 from .. import const
 
 init_output = colorama.init

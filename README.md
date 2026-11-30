@@ -206,6 +206,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `tsuru_login`
 - `tsuru_not_command`
 - `unknown_command`
+- `uninstall_thefuck`
 - `unsudo`
 - `vagrant_up`
 - `whois`
