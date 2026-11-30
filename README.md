@@ -73,6 +73,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `chmod_x`
 - `choco_install`
 - `composer_not_command`
+- `composer_not_package`
 - `conda_mistype`
 - `cp_create_destination`
 - `cp_omitting_directory`
@@ -198,6 +199,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `sudo_command_from_user_path`
 - `switch_lang`
 - `systemctl`
+- `tar_missed_argument`
 - `terraform_init`
 - `terraform_no_command`
 - `test.py`

@@ -1,3 +1,4 @@
+
 from thefuck.utils import get_all_executables, memoize
 
 
