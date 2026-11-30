@@ -14,6 +14,18 @@ from .fix_command import fix_command  # noqa: E402
 
 
 def main():
+    try:
+        _main()
+    except BrokenPipeError:
+        # Handle broken pipe gracefully (e.g., when terminal is closed).
+        # Redirect remaining output to devnull to avoid additional errors.
+        # Absorbs #1539 (author shaunpatterson).
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        sys.exit(0)
+
+
+def _main():
     parser = Parser()
     known_args = parser.parse(sys.argv)
 

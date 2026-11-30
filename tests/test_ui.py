@@ -52,6 +52,10 @@ def test_command_selector():
 
 @pytest.mark.usefixtures('no_colors')
 class TestSelectCommand(object):
+    @pytest.fixture(autouse=True)
+    def patch_interactive(self, monkeypatch):
+        monkeypatch.setattr('thefuck.ui._is_interactive', lambda: True)
+
     @pytest.fixture
     def commands_with_side_effect(self):
         return [CorrectedCommand('ls', lambda *_: None, 100),

@@ -62,7 +62,11 @@ def which(program):
                 return program
         else:
             for path in os.environ["PATH"].split(os.pathsep):
-                path = path.strip('"')
+                # Strip only the whitespace by default
+                path = path.strip()
+                # Remove only the surrounding double quotes, if any
+                if path.startswith('"') and path.endswith('"'):
+                    path = path[1:-1]
                 exe_file = os.path.join(path, program)
                 if is_exe(exe_file):
                     return exe_file

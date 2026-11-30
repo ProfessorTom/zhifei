@@ -16,7 +16,8 @@ def file_access(mocker):
 @pytest.mark.usefixtures('file_exists', 'file_access')
 @pytest.mark.parametrize('script, output', [
     ('./gradlew build', 'gradlew: Permission denied'),
-    ('./install.sh --help', 'install.sh: permission denied')])
+    ('./install.sh --help', 'install.sh: permission denied'),
+    ('gradlew build', 'gradlew: Permission denied')])
 def test_match(script, output):
     assert match(Command(script, output))
 
@@ -24,8 +25,7 @@ def test_match(script, output):
 @pytest.mark.parametrize('script, output, exists, callable', [
     ('./gradlew build', 'gradlew: Permission denied', True, True),
     ('./gradlew build', 'gradlew: Permission denied', False, False),
-    ('./gradlew build', 'gradlew: error', True, False),
-    ('gradlew build', 'gradlew: Permission denied', True, False)])
+    ('./gradlew build', 'gradlew: error', True, False)])
 def test_not_match(file_exists, file_access, script, output, exists, callable):
     file_exists.return_value = exists
     file_access.return_value = callable

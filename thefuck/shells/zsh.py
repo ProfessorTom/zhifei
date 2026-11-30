@@ -16,7 +16,7 @@ class Zsh(Generic):
         # It is VERY important to have the variables declared WITHIN the function
         return '''
             {name} () {{
-                TF_PYTHONIOENCODING=$PYTHONIOENCODING;
+                TF_PYTHONIOENCODING=${{PYTHONIOENCODING:-}};
                 export TF_SHELL=zsh;
                 export TF_ALIAS={name};
                 TF_SHELL_ALIASES=$(alias);
@@ -26,7 +26,7 @@ class Zsh(Generic):
                 export PYTHONIOENCODING=utf-8;
                 TF_CMD=$(
                     thefuck {argument_placeholder} $@
-                ) && eval $TF_CMD;
+                ) && eval "${{TF_CMD}}";
                 unset TF_HISTORY;
                 export PYTHONIOENCODING=$TF_PYTHONIOENCODING;
                 {alter_history}
@@ -60,7 +60,7 @@ class Zsh(Generic):
 
     def _parse_alias(self, alias):
         name, value = alias.split('=', 1)
-        if value[0] == value[-1] == '"' or value[0] == value[-1] == "'":
+        if value and (value[0] == value[-1] == '"' or value[0] == value[-1] == "'"):
             value = value[1:-1]
         return name, value
 
