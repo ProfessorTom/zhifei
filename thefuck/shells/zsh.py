@@ -70,6 +70,10 @@ class Zsh(Generic):
         return dict(self._parse_alias(alias)
                     for alias in raw_aliases if alias and '=' in alias)
 
+    def can_edit(self):
+        # Absorbs #1063 (author cjoshmartin).
+        return True
+
     def _get_history_file_name(self):
         return os.environ.get("HISTFILE",
                               os.path.expanduser('~/.zsh_history'))

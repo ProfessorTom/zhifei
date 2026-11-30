@@ -72,6 +72,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `cd_mkdir`
 - `cd_parent`
 - `cd_quotes`
+- `chdir`
 - `chatgpt`
 - `chmod_x`
 - `choco_install`
@@ -86,6 +87,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `django_south_ghost`
 - `django_south_merge`
 - `dnf_no_such_command`
+- `eslint`
 - `docker_daemon_not_running`
 - `docker_image_being_used_by_container`
 - `docker_login`

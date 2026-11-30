@@ -11,5 +11,8 @@ def match(command):
 
 @git_support
 def get_new_command(command):
-    formatme = shell.and_('git stash', '{}')
+    # Use the actual invoked command (e.g. `hub` or a wrapped alias)
+    # instead of a hardcoded `git`.
+    # Absorbs #1101 (author soraxas).
+    formatme = shell.and_('{} stash'.format(command.script_parts[0]), '{}')
     return formatme.format(command.script)

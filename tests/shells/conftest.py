@@ -13,6 +13,11 @@ def isfile(mocker):
 
 @pytest.fixture
 def history_lines(mocker):
+    # Note: upstream #1538 (author gojodennis) changed this fixture to
+    # depend on `isfile`; our base already lacked the broken
+    # `usefixtures` pattern, and adding `isfile` here would flip
+    # Generic.get_history to read the mocked file, so we keep the
+    # original behavior.
     def aux(lines):
         mock = mocker.patch('io.open')
         mock.return_value.__enter__ \

@@ -4,6 +4,7 @@ import pickle
 import re
 import shelve
 import sys
+import time
 import six
 from decorator import decorator
 from difflib import get_close_matches as difflib_get_close_matches
@@ -112,6 +113,26 @@ def include_path_in_search(path):
     return not any(path.startswith(x) for x in settings.excluded_search_path_prefixes)
 
 
+def _is_wsl():
+    # WSL_DISTRO_NAME (WSL2) and WSL_INTEROP are set automatically by WSL,
+    # no file I/O needed.
+    return bool(os.environ.get('WSL_DISTRO_NAME') or os.environ.get('WSL_INTEROP'))
+
+
+# Cache TTL: 24h on WSL (PATH scanning is slow there), 1h elsewhere.
+# Absorbs #1576 (author henewastaken).
+_EXECUTABLES_CACHE_TTL = 86400 if _is_wsl() else 3600
+
+
+def _get_executables_cache_path():
+    cache_dir = os.getenv('XDG_CACHE_HOME', os.path.expanduser('~/.cache'))
+    try:
+        os.makedirs(cache_dir, exist_ok=True)
+    except OSError:
+        pass
+    return os.path.join(cache_dir, 'thefuck_executables.pickle')
+
+
 @memoize
 def get_all_executables():
     from thefuck.shells import shell
@@ -121,6 +142,18 @@ def get_all_executables():
             return fn()
         except OSError:
             return fallback
+
+    cache_path = _get_executables_cache_path()
+    # Respect the test-suite cache switch so tests always scan PATH.
+    use_cache = not cache.disabled
+    if use_cache:
+        try:
+            with open(cache_path, 'rb') as f:
+                cached = pickle.load(f)
+            if time.time() - cached.get('ts', 0) < _EXECUTABLES_CACHE_TTL:
+                return cached['value']
+        except Exception:
+            pass
 
     tf_alias = get_alias()
     try:
@@ -143,7 +176,15 @@ def get_all_executables():
     if win32:
         bins += [exe[:-4] for exe in bins if exe.endswith(".exe")]
 
-    return bins + aliases
+    result = bins + aliases
+    if use_cache:
+        try:
+            with open(cache_path, 'wb') as f:
+                pickle.dump({'ts': time.time(), 'value': result}, f)
+        except Exception:
+            pass
+
+    return result
 
 
 def replace_argument(script, from_, to):
@@ -185,15 +226,30 @@ def replace_command(command, broken, matched):
 
 
 @memoize
-def is_app(command, *app_names, **kwargs):
-    """Returns `True` if command is call to one of passed app names."""
+def is_app(command, *app_names, strict=False, **kwargs):
+    """Returns `True` if command is call to one of passed app names.
+
+    If `strict=True`, skip checking for wrapped commands.
+    Wrapping support absorbs #1101 (author soraxas): configure e.g.
+    `wraps_commands = {'git': ['gg']}` in settings to let rules match
+    wrapped commands.
+
+    """
 
     at_least = kwargs.pop('at_least', 0)
     if kwargs:
         raise TypeError("got an unexpected keyword argument '{}'".format(kwargs.keys()))
 
     if len(command.script_parts) > at_least:
-        return os.path.basename(command.script_parts[0]) in app_names
+        cmd = os.path.basename(command.script_parts[0])
+        if cmd in app_names:
+            return True
+        if not strict:
+            # allow command to be wrapped as another command
+            wrapped = settings.get('wraps_commands') or {}
+            for app in app_names:
+                if cmd in wrapped.get(app, []):
+                    return True
 
     return False
 

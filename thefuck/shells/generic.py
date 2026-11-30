@@ -124,6 +124,36 @@ class Generic(object):
 
         """
 
+    def can_edit(self):
+        # Absorbs #1063 (author cjoshmartin).
+        return False
+
+    def edit_command(self, command):
+        """Spawn default editor (or `vi` if not set) and edit command in a buffer.
+
+        Absorbs #1063 (author cjoshmartin).
+
+        """
+        import tempfile
+
+        editor = os.getenv("EDITOR", "vi")
+
+        tf = tempfile.NamedTemporaryFile(
+            prefix="the_fuck-command_edit__",
+            suffix=".tmp",
+            delete=False)
+        tf.write(command.encode('utf8'))
+        tf.close()
+
+        os.system(u"{} '{}' >/dev/tty".format(editor, tf.name))
+
+        with open(tf.name, 'r') as f:
+            edited_message = f.read()
+
+        os.unlink(tf.name)
+
+        return edited_message
+
     def get_builtin_commands(self):
         """Returns shells builtin commands."""
         return ['alias', 'bg', 'bind', 'break', 'builtin', 'case', 'cd',

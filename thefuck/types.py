@@ -214,6 +214,7 @@ class CorrectedCommand(object):
         self.script = script
         self.side_effect = side_effect
         self.priority = priority
+        self.should_edit = False
 
     def __eq__(self, other):
         """Ignores `priority` field."""
@@ -230,6 +231,15 @@ class CorrectedCommand(object):
         return u'CorrectedCommand(script={}, side_effect={}, priority={})'.format(
             self.script, self.side_effect, self.priority)
 
+    def edit(self):
+        """Marks the command for editing before running.
+
+        Absorbs #1063 (author cjoshmartin).
+
+        """
+        self.should_edit = True
+        return self
+
     def _get_script(self):
         """Returns fixed commands script.
 
@@ -237,6 +247,11 @@ class CorrectedCommand(object):
         of running fuck in case fixed command fails again.
 
         """
+        if self.should_edit:
+            # Absorbs #1063 (author cjoshmartin): let the user edit
+            # the corrected command in an editor before running.
+            self.script = shell.edit_command(self.script)
+
         if settings.repeat:
             repeat_fuck = '{} --repeat {}--force-command {}'.format(
                 get_alias(),

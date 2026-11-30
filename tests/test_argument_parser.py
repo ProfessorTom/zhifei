@@ -10,7 +10,8 @@ def _args(**override):
             'enable_experimental_instant_mode': False,
             'shell_logger': None, 'chatgpt': 0,
             'chatgpt_token': 100,
-            'chatgpt_model': 'gpt-3.5-turbo'}
+            'chatgpt_model': 'gpt-3.5-turbo',
+            'shell': None}
     args.update(override)
     return args
 
@@ -33,6 +34,7 @@ def _args(**override):
      _args(command=['git', 'branch', '-a'], repeat=True, debug=True)),
     (['thefuck', '-l', '/tmp/log'], _args(shell_logger='/tmp/log')),
     (['thefuck', '--shell-logger', '/tmp/log'],
-     _args(shell_logger='/tmp/log'))])
+     _args(shell_logger='/tmp/log')),
+    (['thefuck', '--shell', 'fish'], _args(shell='fish'))])
 def test_parse(argv, result):
     assert vars(Parser().parse(argv)) == result

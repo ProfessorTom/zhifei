@@ -43,6 +43,20 @@ class TestCorrectedCommand(object):
         out, _ = capsys.readouterr()
         assert out == printed
 
+    def test_run_with_edit(self, capsys, monkeypatch):
+        # Absorbs #1063 (author cjoshmartin): edited commands are
+        # wrapped by the shell's edit_command before running.
+        script = "git branch"
+        edit_tpl = 'editor "{}"'
+        monkeypatch.setattr(
+            'thefuck.types.shell.edit_command',
+            lambda script: edit_tpl.format(script),
+        )
+        command = CorrectedCommand(script, None, 1000).edit()
+        command.run(Command(script, ''))
+        out, _ = capsys.readouterr()
+        assert out == edit_tpl.format(script)
+
 
 class TestRule(object):
     def test_from_path_rule_exception(self, mocker):

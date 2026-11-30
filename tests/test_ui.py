@@ -16,12 +16,17 @@ def patch_get_key(monkeypatch):
     return patch
 
 
-def test_read_actions(patch_get_key):
+# Absorbs #1063 (author cjoshmartin): edit action on backspace/'d';
+# absorbs #1506 (author Nau-stack-110): escape aborts selection.
+@pytest.mark.parametrize("shell_can_edit", [True, False])
+def test_read_actions(shell_can_edit, patch_get_key):
     patch_get_key([
         # Enter:
         '\n',
         # Enter:
         '\r',
+        # Edit:
+        const.KEY_BACKSPACE, 'd',
         # Ignored:
         'x', 'y',
         # Up:
@@ -29,12 +34,20 @@ def test_read_actions(patch_get_key):
         # Down:
         const.KEY_DOWN, 'j',
         # Ctrl+C:
-        const.KEY_CTRL_C, 'q'])
-    assert (list(islice(ui.read_actions(), 8))
-            == [const.ACTION_SELECT, const.ACTION_SELECT,
-                const.ACTION_PREVIOUS, const.ACTION_PREVIOUS,
-                const.ACTION_NEXT, const.ACTION_NEXT,
-                const.ACTION_ABORT, const.ACTION_ABORT])
+        const.KEY_CTRL_C, 'q',
+        # Escape:
+        const.KEY_ESCAPE])
+    expected_actions = [const.ACTION_SELECT, const.ACTION_SELECT,
+                        const.ACTION_PREVIOUS, const.ACTION_PREVIOUS,
+                        const.ACTION_NEXT, const.ACTION_NEXT,
+                        const.ACTION_ABORT, const.ACTION_ABORT,
+                        const.ACTION_ABORT]
+    number_of_items = 9
+    if shell_can_edit:
+        expected_actions[2:2] = [const.ACTION_EDIT, const.ACTION_EDIT]
+        number_of_items = 11
+    assert (list(islice(ui.read_actions(shell_can_edit), number_of_items))
+            == expected_actions)
 
 
 def test_command_selector():
@@ -66,6 +79,12 @@ class TestSelectCommand(object):
         return [CorrectedCommand('ls', None, 100),
                 CorrectedCommand('cd', None, 100)]
 
+    @pytest.fixture
+    def reboot_command(self):
+        # Absorbs #1186 (author ICalhoun): double confirmation
+        # for potentially volatile commands.
+        return [CorrectedCommand('reboot', None, 100)]
+
     def test_without_commands(self, capsys):
         assert ui.select_command(iter([])) is None
         assert capsys.readouterr() == ('', 'No fucks given\n')
@@ -86,13 +105,13 @@ class TestSelectCommand(object):
         patch_get_key(['\n'])
         assert ui.select_command(iter(commands)) == commands[0]
         assert capsys.readouterr() == (
-            '', const.USER_COMMAND_MARK + u'\x1b[1K\rls [enter/↑/↓/ctrl+c]\n')
+            '', const.USER_COMMAND_MARK + u'\x1b[1K\rls [enter/↑/↓/ctrl+c/esc]\n')
 
     def test_with_confirmation_abort(self, capsys, patch_get_key, commands):
         patch_get_key([const.KEY_CTRL_C])
         assert ui.select_command(iter(commands)) is None
         assert capsys.readouterr() == (
-            '', const.USER_COMMAND_MARK + u'\x1b[1K\rls [enter/↑/↓/ctrl+c]\nAborted\n')
+            '', const.USER_COMMAND_MARK + u'\x1b[1K\rls [enter/↑/↓/ctrl+c/esc]\nAborted\n')
 
     def test_with_confirmation_with_side_effct(self, capsys, patch_get_key,
                                                commands_with_side_effect):
@@ -100,13 +119,45 @@ class TestSelectCommand(object):
         assert (ui.select_command(iter(commands_with_side_effect))
                 == commands_with_side_effect[0])
         assert capsys.readouterr() == (
-            '', const.USER_COMMAND_MARK + u'\x1b[1K\rls (+side effect) [enter/↑/↓/ctrl+c]\n')
+            '', const.USER_COMMAND_MARK + u'\x1b[1K\rls (+side effect) [enter/↑/↓/ctrl+c/esc]\n')
 
     def test_with_confirmation_select_second(self, capsys, patch_get_key, commands):
         patch_get_key([const.KEY_DOWN, '\n'])
         assert ui.select_command(iter(commands)) == commands[1]
         stderr = (
-            u'{mark}\x1b[1K\rls [enter/↑/↓/ctrl+c]'
-            u'{mark}\x1b[1K\rcd [enter/↑/↓/ctrl+c]\n'
+            u'{mark}\x1b[1K\rls [enter/↑/↓/ctrl+c/esc]'
+            u'{mark}\x1b[1K\rcd [enter/↑/↓/ctrl+c/esc]\n'
+        ).format(mark=const.USER_COMMAND_MARK)
+        assert capsys.readouterr() == ('', stderr)
+
+    def test_with_edit(self, capsys, patch_get_key, commands, monkeypatch):
+        # Absorbs #1063 (author cjoshmartin).
+        monkeypatch.setattr('thefuck.ui.shell.can_edit', lambda: True)
+        patch_get_key([const.KEY_BACKSPACE, '\n'])
+        command = ui.select_command(iter(commands))
+        assert command == commands[0]
+        assert command.should_edit is True
+        stderr = (
+            u'{mark}\x1b[1K\rls [enter/edit/↑/↓/ctrl+c/esc]\n'
+        ).format(mark=const.USER_COMMAND_MARK)
+        assert capsys.readouterr() == ('', stderr)
+
+    def test_with_double_confirmation(self, capsys, patch_get_key,
+                                      reboot_command, settings):
+        # Absorbs #1186 (author ICalhoun).
+        settings.require_double_confirmation = True
+        patch_get_key(['\n', '\n'])
+        assert ui.select_command(iter(reboot_command)) == reboot_command[0]
+
+    def test_with_double_confirmation_abort(self, capsys, patch_get_key,
+                                            reboot_command, settings):
+        # Absorbs #1186 (author ICalhoun).
+        settings.require_double_confirmation = True
+        patch_get_key(['\n', const.KEY_CTRL_C])
+        assert ui.select_command(iter(reboot_command)) is None
+        stderr = (
+            u'{mark}\x1b[1K\rreboot [enter/↑/↓/ctrl+c/esc]\n'
+            u'{mark}\x1b[1K\rAre you sure you would like to reboot the system? '
+            u'[enter/ctrl+c]\nAborted\n'
         ).format(mark=const.USER_COMMAND_MARK)
         assert capsys.readouterr() == ('', stderr)

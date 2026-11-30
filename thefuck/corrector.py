@@ -1,4 +1,5 @@
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from .conf import settings
 from .types import Rule
 from .system import Path
@@ -6,16 +7,33 @@ from . import logs
 
 
 def get_loaded_rules(rules_paths):
-    """Yields all available rules.
+    """Yields all available rules, loading them in parallel.
+
+    Rule imports dominate startup latency; loading them concurrently
+    cuts the cost. Matching itself stays lazy so the first suggestion
+    is not delayed by unrelated rules.
+    Absorbs #1576 (author henewastaken), loading half only — the PR's
+    eager parallel matching would delay time-to-first-suggestion, and
+    its rule-path pre-filter breaks app rules for wrapped commands
+    (e.g. `apt-get` vs `apt_get.py`, `sudo apt-get ...`).
 
     :type rules_paths: [Path]
     :rtype: Iterable[Rule]
 
     """
-    for path in rules_paths:
-        if path.name != '__init__.py':
-            rule = Rule.from_path(path)
-            if rule and rule.is_enabled:
+    paths = [path for path in rules_paths if path.name != '__init__.py']
+    if not paths:
+        return
+
+    def _load(path):
+        rule = Rule.from_path(path)
+        if rule and rule.is_enabled:
+            return rule
+        return None
+
+    with ThreadPoolExecutor(max_workers=min(16, len(paths))) as executor:
+        for rule in executor.map(_load, paths):
+            if rule is not None:
                 yield rule
 
 

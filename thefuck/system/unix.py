@@ -44,6 +44,12 @@ def get_key():
             elif last_ch == 'B':
                 return const.KEY_DOWN
 
+        # Lone escape (or an unrecognized escape sequence) aborts
+        # selection. Absorbs #1506 (author Nau-stack-110).
+        # Note: `\x1b` must not go into KEY_MAPPING — arrow keys are
+        # escape sequences starting with the same byte.
+        return const.KEY_ESCAPE
+
     return ch
 
 

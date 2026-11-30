@@ -127,3 +127,15 @@ class Fish(Generic):
                     history.write(entry.encode('utf-8'))
                 else:
                     history.write(entry)
+
+    def can_edit(self):
+        # Absorbs #1063 (author cjoshmartin).
+        return True
+
+    def edit_command(self, command):
+        """Return the shell editable command.
+
+        Absorbs #1063 (author cjoshmartin).
+
+        """
+        return u'commandline -r "{}"'.format(command)

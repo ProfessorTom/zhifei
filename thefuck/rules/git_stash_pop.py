@@ -11,7 +11,12 @@ def match(command):
 
 @git_support
 def get_new_command(command):
-    return shell.and_('git add --update', 'git stash pop', 'git reset .')
+    # Use the actual invoked command instead of a hardcoded `git`.
+    # Absorbs #1101 (author soraxas).
+    cmd = command.script_parts[0]
+    return shell.and_('{} add --update'.format(cmd),
+                      '{} stash pop'.format(cmd),
+                      '{} reset .'.format(cmd))
 
 
 # make it come before the other applicable rules

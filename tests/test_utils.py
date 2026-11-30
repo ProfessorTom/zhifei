@@ -156,6 +156,16 @@ def test_is_app(script, names, result):
 
 
 @pytest.mark.usefixtures('no_memoize')
+def test_is_app_with_wraps_commands(settings):
+    # Absorbs #1101 (author soraxas): wrapped commands match their
+    # wrapping app unless strict=True.
+    settings.update(wraps_commands={'git': ['gg']})
+    assert is_app(Command('gg status', ''), 'git')
+    assert not is_app(Command('gg status', ''), 'git', strict=True)
+    assert not is_app(Command('hg status', ''), 'git')
+
+
+@pytest.mark.usefixtures('no_memoize')
 @pytest.mark.parametrize('script, names, result', [
     ('/usr/bin/git diff', ['git', 'hub'], True),
     ('/bin/hdfs dfs -rm foo', ['hdfs'], True),

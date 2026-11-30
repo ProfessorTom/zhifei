@@ -1,0 +1,6 @@
+# One-click dev environment via https://gitpod.io#https://github.com/tanbopiao/zhifei
+# Absorbs #1306 (author Siddhant-K-code); the PR's README badge change is
+# not adopted (it duplicated the license badge).
+tasks:
+  - init: pip3 install -r requirements.txt && python3 setup.py develop
+  - command: pip3 install -r requirements.txt && python3 setup.py develop
