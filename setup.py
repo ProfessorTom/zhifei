@@ -36,7 +36,7 @@ elif (3, 0) < version < (3, 5):
           ' ({}.{} detected).'.format(*version))
     sys.exit(-1)
 
-VERSION = '3.32'
+VERSION = '3.33'
 
 install_requires = ['psutil', 'colorama', 'six']
 extras_require = {':python_version<"3.4"': ['pathlib2'],
@@ -56,13 +56,13 @@ else:
                   'thefuck = thefuck.entrypoints.main:main',
                   'fuck = thefuck.entrypoints.not_configured:main']}
 
-setup(name='thefuck',
+setup(name='zhifei',
       version=VERSION,
       description="Magnificent app which corrects your previous console command",
       long_description=long_description,
-      author='Vladimir Iakovlev',
+      author='Vladimir Iakovlev (upstream) - Zhifei community revival',
       author_email='nvbn.rm@gmail.com',
-      url='https://github.com/nvbn/thefuck',
+      url='https://github.com/tanbopiao/zhifei',
       license='MIT',
       packages=find_packages(exclude=['ez_setup', 'examples',
                                       'tests', 'tests.*', 'release']),
