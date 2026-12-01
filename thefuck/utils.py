@@ -6,7 +6,6 @@ import shelve
 import sys
 import time
 import six
-import sys
 from decorator import decorator
 from difflib import get_close_matches as difflib_get_close_matches
 from functools import wraps
