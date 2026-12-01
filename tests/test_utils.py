@@ -289,6 +289,19 @@ class TestGetValidHistoryWithoutCurrent(object):
         assert get_valid_history_without_current(command) == result
 
 
+try:
+    import pkg_resources  # noqa: F401
+    _HAS_PKG_RESOURCES = True
+except ImportError:
+    # pkg_resources was removed from setuptools >= 81; the product code
+    # already falls back gracefully, so only the mock-based tests need a guard.
+    _HAS_PKG_RESOURCES = False
+
+_requires_pkg_resources = pytest.mark.skipif(
+    not _HAS_PKG_RESOURCES,
+    reason='pkg_resources is unavailable (setuptools >= 81)')
+
+
 class TestGetInstallationVersion(object):
     # Absorbed from upstream #1451 (author luca-denobili), adapted to the
     # revival's three-tier fallback and pytest-mock (the original used an
@@ -297,12 +310,14 @@ class TestGetInstallationVersion(object):
         mocker.patch('importlib.metadata.version', return_value='1.2.3')
         assert get_installation_version() == '1.2.3'
 
+    @_requires_pkg_resources
     def test_with_pkg_resources_fallback(self, mocker):
         mocker.patch('importlib.metadata.version', side_effect=ImportError)
         mocker.patch('pkg_resources.require',
                      return_value=[mocker.Mock(version='4.5.6')])
         assert get_installation_version() == '4.5.6'
 
+    @_requires_pkg_resources
     def test_final_fallback(self, mocker):
         mocker.patch('importlib.metadata.version', side_effect=ImportError)
         mocker.patch('pkg_resources.require', side_effect=Exception)

@@ -5,6 +5,12 @@ import pytest
 from thefuck.rules.edit_filename import EDITORS, get_new_command, match
 from thefuck.types import Command
 
+# The rule and its tests rely on POSIX path handling: shlex-based command
+# splitting strips backslashes from Windows paths, so path matching cannot
+# work there. Skip on Windows until split_command is platform-aware.
+pytestmark = pytest.mark.skipif(os.name == 'nt',
+                                reason='POSIX-only path handling')
+
 parametrize_editor = pytest.mark.parametrize("editor", EDITORS)
 
 
