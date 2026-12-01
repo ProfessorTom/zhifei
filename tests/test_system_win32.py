@@ -12,8 +12,8 @@ import warnings
 import pytest
 
 win_unicode_console = pytest.importorskip('win_unicode_console')
-import colorama
-from thefuck.system.win32 import init_output
+import colorama  # noqa: E402
+from thefuck.system.win32 import init_output  # noqa: E402
 
 
 class TestInitOutputWarningSuppression:

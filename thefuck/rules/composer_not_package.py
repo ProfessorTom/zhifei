@@ -28,7 +28,7 @@ def get_new_command(command):
         if (wrong_package_name in command.script_parts)
         else re.findall(r"{}:[^ ]+".format(wrong_package_name), command.script)[0]
     )
-    version_constraint = offending_script_param[len(wrong_package_name) :]
+    version_constraint = offending_script_param[len(wrong_package_name):]
     one_suggestion_only = "Did you mean this?" in command.output
     if one_suggestion_only:
         new_pkg = (

@@ -12,7 +12,6 @@ from thefuck.utils import (
     get_all_executables,
     get_close_matches,
     get_valid_history_without_current,
-    replace_argument,
     which,
 )
 
@@ -114,5 +113,6 @@ def get_new_command(command):
         command.script.replace(typed, match, 1)
         for match in matches
     ]
+
 
 priority = 3500

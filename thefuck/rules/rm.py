@@ -1,4 +1,3 @@
-import os
 from thefuck.utils import for_app
 
 

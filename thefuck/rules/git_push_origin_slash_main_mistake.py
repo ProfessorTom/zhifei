@@ -1,4 +1,4 @@
-def match(command):    
+def match(command):
     return (
         command.script == "git push origin/main"
     )

@@ -5,6 +5,7 @@ from thefuck.utils import get_closest
 TOLERANCE = 0.6
 COMMON_MISSPELLINGS = ['mke', 'maek', 'amke', 'meak', 'mkae', 'ake', 'mae', 'mak', 'makee', 'mmake', 'nake', 'makr', 'mske']
 
+
 def makefile_in_directory():
     """
     Returns the name of the Makefile in the current directory.
@@ -19,6 +20,7 @@ def makefile_in_directory():
     elif 'Makefile' in file_list:
         name_of_makefile = 'Makefile'
     return name_of_makefile
+
 
 def match(command):
     """Match function that determines if this rule could fix this command"""
@@ -47,15 +49,11 @@ def get_new_command(command):
     possible_targets = []
     with open(name_of_makefile, 'r') as openfile:
         lines = openfile.readlines()
-        for line in lines: # Loop through the makefile lines and find all targets
+        for line in lines:  # Loop through the makefile lines and find all targets
             line = line.strip()
             parts = line.split(':')
-            if len(parts) > 1: # If there is a colon
-                if parts[0][0] != '.': # If it is a valid target
+            if len(parts) > 1:  # If there is a colon
+                if parts[0][0] != '.':  # If it is a valid target
                     possible_targets.append(parts[0])
     new_target = get_closest(' '.join(command.script_parts[1:]), possible_targets, cutoff=TOLERANCE)
     return "make " + new_target
-
-
-
-    

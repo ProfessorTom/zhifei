@@ -1,6 +1,7 @@
 import subprocess
 from thefuck.utils import for_app, eager, replace_command
 
+
 @for_app('pamac')
 def match(command):
     return "Available actions:" in command.output
@@ -15,6 +16,7 @@ def _parse_pamac_operations(help_text_lines):
             yield line.split()[1].split(',')[0]
         elif line.startswith('Available actions:'):
             is_commands_list = True
+
 
 def _get_operations(app):
     proc = subprocess.Popen([app, '--help'],

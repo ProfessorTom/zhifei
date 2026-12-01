@@ -12,9 +12,11 @@ PING {} ({}): 56 data bytes
 64 bytes from {}: icmp_seq=0 ttl=64 time=0.050 ms
 '''.format
 
+
 @pytest.fixture
 def match_output(host):
     return cannot_resolve_output(host)
+
 
 @pytest.mark.parametrize('script, host', [
     ('ping https://google.com', 'https://google.com'),
@@ -22,12 +24,13 @@ def match_output(host):
     ('ping http://google.com/', 'http://google.com/'),
     ('ping http://google.com/?q=test', 'http://google.com/?q=test'),
     ('ping ftp://192.168.0.1', 'ftp://192.168.0.1'),
-    ('ping -c 10 ftp://192.168.0.1', 'ftp://192.168.0.1'), # allow options at the beginning
-    ('ping ftp://192.168.0.1 -c 10', 'ftp://192.168.0.1'), # allow options at the end
-    ('ping -c 10 ftp://192.168.0.1 -t 10', 'ftp://192.168.0.1'), # allow options in between
+    ('ping -c 10 ftp://192.168.0.1', 'ftp://192.168.0.1'),  # allow options at the beginning
+    ('ping ftp://192.168.0.1 -c 10', 'ftp://192.168.0.1'),  # allow options at the end
+    ('ping -c 10 ftp://192.168.0.1 -t 10', 'ftp://192.168.0.1'),  # allow options in between
 ])
 def test_match(match_output, script, host):
     assert match(Command(script, match_output))
+
 
 @pytest.fixture
 def no_match_output(resolvable, host, ip):
@@ -36,8 +39,9 @@ def no_match_output(resolvable, host, ip):
     else:
         return cannot_resolve_output(host)
 
+
 @pytest.mark.parametrize('script, resolvable, host, ip', [
-    ('ping http:/google.com/', False, 'http:/google.com/', None), # invalid url
+    ('ping http:/google.com/', False, 'http:/google.com/', None),  # invalid url
     ('ping google.com', True, 'google.com', '142.250.70.174'),
     ('ping 127.0.0.1', True, '127.0.0.1', '127.0.0.1'),
     ('ping -c 10 google.com', True, 'google.com', '142.250.70.174'),

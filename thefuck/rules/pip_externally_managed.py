@@ -5,5 +5,6 @@ def match(command):
         'externally-managed-environment' in command.output
     )
 
+
 def get_new_command(command):
     return command.script + ' --break-system-packages'

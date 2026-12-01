@@ -5,7 +5,5 @@ def match(command):
     )
 
 
-
-
 def get_new_command(command):
-    return (command.script.replace("commit","git commit",1))
+    return (command.script.replace("commit", "git commit", 1))
