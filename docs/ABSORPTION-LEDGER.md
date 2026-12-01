@@ -92,3 +92,17 @@
 | #1494 | 重复 README 草稿 | ❌ 不采纳（2026-12-01） | — |
 | #1459 | shutil.which 兼容，已由 Python 3.12+ 兼容簇覆盖 | ✅ 已由兼容簇覆盖（2026-12-01） | thefuck/shells/unix.py（首批已落地） |
 - **2026-12-01** — 第六批功能与性能吸收（宗源令「继续吸收功能与性能批次13个PR」）：功能与性能桶 13 PR 全部收口——吸收 7（#1063 编辑动作全链路、#1101 wraps_commands、#1186 chdir+双重确认（原 PR 正则双空格回归按意图修复）、#1306 .gitpod.yml、#1323 eslint 规则（补 for_app 与空包名防护）、#1506 Esc 中止（\\x1b 不入 KEY_MAPPING 防截断方向键）、#1538 --shell 参数）、部分吸收 1（#1576 并行规则加载+可执行文件磁盘缓存；并行匹配与路径预过滤不采纳）、不采纳 4（#790 外部二进制、#1038 NameError、#1104 TIOCSTI 内核禁用、#1494 重复草稿）、已覆盖 1（#1459 由兼容簇覆盖）。tests/shells/conftest.py 核验：本仓基线已无上游失效的 usefixtures 写法，#1538 该项无需改动。全量回归 **2158 passed / 19 skipped**（基线 2134/19，净增 24 用例；tests/，排除 functional）。
+| #1010（haider-ilahi） | README 简介措辞更精确 | ❌ 不采纳（2026-12-01，复活版 README 有自己的定名与叙事，不沿用上游简介） | — |
+| #1064（cjoshmartin） | CONTRIBUTING 补 PR 质量门槛（单测/覆盖率/lint 无错） | ✅ 已吸收（2026-12-01） | CONTRIBUTING.md |
+| #1260（rocketraman） | README 包管理器清单加 Fedora | ❌ 不采纳（2026-12-01，复活版 README 无发行版安装章节） | — |
+| #1284（shad0wcrawl3r） | 目录移到 README 开头 | ❌ 不采纳（2026-12-01，复活版 README 无目录结构） | — |
+| #1294（nkakonas） | 新规则须带单测并登记 README 规则清单 | ✅ 已吸收（2026-12-01） | README.md（For contributors 节） |
+| #1304（somT-oss） | CONTRIBUTING 容器步骤编号修正（全渲染成 1.） | ✅ 已吸收（2026-12-01） | CONTRIBUTING.md |
+| #1375（unclamped） | Fedora dnf 安装说明 + Arch 代码块语法高亮 | ❌ 不采纳（2026-12-01，复活版 README 无发行版安装章节） | — |
+| #1468（teja-pola） | conf.py 移除 imp 回退（importlib.util 全版本可用） | ✅ 已吸收（2026-12-01，简化为直接导入） | thefuck/conf.py |
+| #1493（tolunaydundar） | Windows 安装备注（imp 报错绕过 + PowerShell ExecutionPolicy） | ❌ 不采纳（2026-12-01，imp 绕过已由兼容簇根治失效；复活版 README 无安装章节） | — |
+| #1498（MayureshMore） | rerun.py 尾部加「Automated edit」注释 | ❌ 不采纳（2026-12-01，自动化工具噪声注释，无文档价值） | — |
+| #1513（zhanglunpu） | README 全文中文翻译（599 行） | ✅ 已吸收（2026-12-01，加头注说明译自上游快照、README.md 为正本） | README.zh-CN.md |
+| #1517（stuartleeks） | WSL 用户 excluded_search_path_prefixes 提速建议 | ✅ 已吸收（2026-12-01） | README.md（For contributors 节） |
+| #1627（haimingZZ） | SETTINGS_HEADER 拼写 bellow→below | ✅ 已吸收（2026-12-01） | thefuck/const.py |
+- **2026-12-01** — 第七批文档吸收（宗源令「继续吸收文档批次13个PR」）：文档桶 13 PR 全部收口——吸收 6（#1064 PR 质量门槛、#1294 新规则须带单测并登记 README、#1304 容器步骤编号、#1468 conf.py 移除 imp 回退（简化为直接导入 importlib.util）、#1513 中文 README 全译（加头注：译自上游快照、README.md 为正本）、#1517 WSL 提速建议、#1627 SETTINGS_HEADER 拼写——计 7 条落点）、不采纳 6（#1010/#1260/#1284/#1375/#1493 复活版 README 无对应章节或绕过方案已失效、#1498 自动化噪声注释）。全量回归 **2158 passed / 19 skipped**（基线不变，文档批次无新增用例；本轮执行环境重建，重装 pytest/pytest-mock 等依赖后验证）。

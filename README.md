@@ -31,6 +31,10 @@
 
 If you had a PR or issue upstream: **your fixes have a place where they can actually merge.** Open an issue or PR here referencing your upstream number (e.g. `upstream #1639`) and we will prioritize it — installation breakage and safety fixes land first.
 
+When adding a new rule, write unit tests for it under `tests/rules/` and add the rule name to the list below — the test suite enforces that every bundled rule appears in this README. (Absorbs #1294, author nkakonas.)
+
+**WSL tip:** if `fuck` feels slow under Windows Subsystem for Linux, add `excluded_search_path_prefixes = ['/mnt/']` to your `settings.py` — scanning Windows-mounted paths is a major slowdown. (Absorbs #1517, author stuartleeks.)
+
 ## Usage
 
 Same as upstream — see [docs/README-upstream.md](docs/README-upstream.md) for the full manual:
