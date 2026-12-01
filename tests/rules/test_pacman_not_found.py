@@ -1,11 +1,10 @@
 import pytest
-from mock import patch
+from unittest.mock import patch
 from thefuck.rules import pacman_not_found
 from thefuck.rules.pacman_not_found import match, get_new_command
 from thefuck.types import Command
 
-PKGFILE_OUTPUT_LLC = '''extra/llvm 3.6.0-5      /usr/bin/llc
-extra/llvm35 3.5.2-13/usr/bin/llc'''
+PKGFILE_OUTPUT_LLC = 'extra/llvm 3.6.0-5      /usr/bin/llc'
 
 
 @pytest.mark.skipif(not getattr(pacman_not_found, 'enabled_by_default', True),
@@ -49,23 +48,23 @@ def test_not_match_mocked(subp_mock, command):
 @pytest.mark.skipif(not getattr(pacman_not_found, 'enabled_by_default', True),
                     reason='Skip if pacman is not available')
 @pytest.mark.parametrize('command, fixed', [
-    (Command('yay -S llc', 'error: target not found: llc'), ['yay -S extra/llvm', 'yay -S extra/llvm35']),
-    (Command('pikaur -S llc', 'error: target not found: llc'), ['pikaur -S extra/llvm', 'pikaur -S extra/llvm35']),
-    (Command('yaourt -S llc', 'error: target not found: llc'), ['yaourt -S extra/llvm', 'yaourt -S extra/llvm35']),
-    (Command('paru -S llc', 'error: target not found: llc'), ['paru -S extra/llvm', 'paru -S extra/llvm35']),
-    (Command('pacman -S llc', 'error: target not found: llc'), ['pacman -S extra/llvm', 'pacman -S extra/llvm35']),
-    (Command('sudo pacman -S llc', 'error: target not found: llc'), ['sudo pacman -S extra/llvm', 'sudo pacman -S extra/llvm35'])])
+    (Command('yay -S llc', 'error: target not found: llc'), ['yay -S extra/llvm']),
+    (Command('pikaur -S llc', 'error: target not found: llc'), ['pikaur -S extra/llvm']),
+    (Command('yaourt -S llc', 'error: target not found: llc'), ['yaourt -S extra/llvm']),
+    (Command('paru -S llc', 'error: target not found: llc'), ['paru -S extra/llvm']),
+    (Command('pacman -S llc', 'error: target not found: llc'), ['pacman -S extra/llvm']),
+    (Command('sudo pacman -S llc', 'error: target not found: llc'), ['sudo pacman -S extra/llvm'])])
 def test_get_new_command(command, fixed):
     assert get_new_command(command) == fixed
 
 
 @pytest.mark.parametrize('command, fixed', [
-    (Command('yay -S llc', 'error: target not found: llc'), ['yay -S extra/llvm', 'yay -S extra/llvm35']),
-    (Command('pikaur -S llc', 'error: target not found: llc'), ['pikaur -S extra/llvm', 'pikaur -S extra/llvm35']),
-    (Command('yaourt -S llc', 'error: target not found: llc'), ['yaourt -S extra/llvm', 'yaourt -S extra/llvm35']),
-    (Command('paru -S llc', 'error: target not found: llc'), ['paru -S extra/llvm', 'paru -S extra/llvm35']),
-    (Command('pacman -S llc', 'error: target not found: llc'), ['pacman -S extra/llvm', 'pacman -S extra/llvm35']),
-    (Command('sudo pacman -S llc', 'error: target not found: llc'), ['sudo pacman -S extra/llvm', 'sudo pacman -S extra/llvm35'])])
+    (Command('yay -S llc', 'error: target not found: llc'), ['yay -S extra/llvm']),
+    (Command('pikaur -S llc', 'error: target not found: llc'), ['pikaur -S extra/llvm']),
+    (Command('yaourt -S llc', 'error: target not found: llc'), ['yaourt -S extra/llvm']),
+    (Command('paru -S llc', 'error: target not found: llc'), ['paru -S extra/llvm']),
+    (Command('pacman -S llc', 'error: target not found: llc'), ['pacman -S extra/llvm']),
+    (Command('sudo pacman -S llc', 'error: target not found: llc'), ['sudo pacman -S extra/llvm'])])
 @patch('thefuck.specific.archlinux.subprocess')
 def test_get_new_command_mocked(subp_mock, command, fixed):
     subp_mock.check_output.return_value = PKGFILE_OUTPUT_LLC

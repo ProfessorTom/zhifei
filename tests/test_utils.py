@@ -2,11 +2,12 @@
 
 import pytest
 import warnings
-from mock import Mock, call, patch
+from unittest.mock import Mock, call, patch
 from thefuck.utils import default_settings, \
     memoize, get_closest, get_all_executables, replace_argument, \
     get_all_matched_commands, is_app, for_app, cache, \
-    get_valid_history_without_current, _cache, get_close_matches
+    get_valid_history_without_current, _cache, get_close_matches, \
+    get_installation_version
 from thefuck.types import Command
 
 
@@ -244,6 +245,7 @@ class TestCache(object):
         assert shelve == {key: {'etag': '0', 'value': 'test'}}
 
 
+@pytest.mark.usefixtures('no_memoize')
 class TestGetValidHistoryWithoutCurrent(object):
     @pytest.fixture(autouse=True)
     def fail_on_warning(self):
@@ -275,6 +277,7 @@ class TestGetValidHistoryWithoutCurrent(object):
         path_mock = mocker.Mock(iterdir=mocker.Mock(return_value=callables))
         return mocker.patch('thefuck.utils.Path', return_value=path_mock)
 
+    @pytest.mark.usefixtures('no_memoize')
     @pytest.mark.parametrize('script, result', [
         ('le cat', ['ls cat', 'diff x', u'café ô']),
         ('diff x', ['ls cat', u'café ô']),
@@ -284,3 +287,23 @@ class TestGetValidHistoryWithoutCurrent(object):
     def test_get_valid_history_without_current(self, script, result, no_memoize):
         command = Command(script, '')
         assert get_valid_history_without_current(command) == result
+
+
+class TestGetInstallationVersion(object):
+    # Absorbed from upstream #1451 (author luca-denobili), adapted to the
+    # revival's three-tier fallback and pytest-mock (the original used an
+    # unimported unittest.mock reference).
+    def test_with_importlib(self, mocker):
+        mocker.patch('importlib.metadata.version', return_value='1.2.3')
+        assert get_installation_version() == '1.2.3'
+
+    def test_with_pkg_resources_fallback(self, mocker):
+        mocker.patch('importlib.metadata.version', side_effect=ImportError)
+        mocker.patch('pkg_resources.require',
+                     return_value=[mocker.Mock(version='4.5.6')])
+        assert get_installation_version() == '4.5.6'
+
+    def test_final_fallback(self, mocker):
+        mocker.patch('importlib.metadata.version', side_effect=ImportError)
+        mocker.patch('pkg_resources.require', side_effect=Exception)
+        assert get_installation_version() == '3.32-local'

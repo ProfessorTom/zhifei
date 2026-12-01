@@ -2,7 +2,7 @@
 
 import os
 from subprocess import PIPE, STDOUT
-from mock import Mock
+from unittest.mock import Mock
 import pytest
 from tests.utils import CorrectedCommand, Rule
 from thefuck import const
@@ -166,3 +166,15 @@ class TestCommand(object):
         else:
             with pytest.raises(EmptyCommand):
                 Command.from_raw_script(script)
+
+    def test_script_parts_exception(self, mocker, caplog):
+        # Absorbed from upstream #1451 (author luca-denobili), without the
+        # branch-coverage instrumentation: the split failure path must
+        # degrade to an empty parts list instead of raising.
+        mocker.patch('thefuck.shells.shell.split_command',
+                     side_effect=Exception('Mocked exception'))
+        command = Command('invalid command', 'output')
+
+        with caplog.at_level('DEBUG'):
+            parts = command.script_parts
+            assert parts == []

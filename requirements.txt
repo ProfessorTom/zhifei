@@ -1,6 +1,5 @@
 flake8
 pytest
-mock
 pytest-mock
 wheel
 setuptools>=70.0.0
