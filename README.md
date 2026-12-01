@@ -123,6 +123,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `git_commit_add`
 - `git_commit_amend`
 - `git_commit_reset`
+- `git_direct_commit`
 - `git_diff_no_index`
 - `git_diff_staged`
 - `git_fix_stash`
@@ -248,6 +249,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 - `unknown_command`
 - `uninstall_thefuck`
 - `unsudo`
+- `upper_to_lower_case`
 - `vagrant_up`
 - `version`
 - `whois`

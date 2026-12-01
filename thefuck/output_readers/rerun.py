@@ -62,10 +62,15 @@ def get_output(script, expanded):
     if six.PY2:
         expanded = expanded.encode('utf-8')
 
+    # Absorbed from upstream #995 (author haneybarg): log only the
+    # fuck-specific env vars instead of the whole environment.
+    log_env = {key: env[key] for key in ['TF_SHELL', 'TF_ALIAS',
+                                         'TF_SHELL_ALIASES'] if key in env}
+
     split_expand = shlex.split(expanded)
     is_slow = split_expand[0] in settings.slow_commands if split_expand else False
     with logs.debug_time(u'Call: {}; with env: {}; is slow: {}'.format(
-            script, env, is_slow)):
+            script, log_env, is_slow)):
         result = Popen(expanded, shell=True, stdin=PIPE,
                        stdout=PIPE, stderr=STDOUT, env=env)
         if _wait_output(result, is_slow):

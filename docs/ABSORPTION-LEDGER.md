@@ -115,3 +115,11 @@
 | #1523（nktkhndlwl） | TestGetValidHistoryWithoutCurrent 补 no_memoize 标记（修 #1515） | ✅ 已吸收（2026-12-01） | tests/test_utils.py |
 | #1550（stanislavlevin）＋#1557（ReinerBRO） | conftest history_lines 夹具移除失效的 usefixtures('isfile') 写法（pytest 9 弃用）——核验本仓基线已无该写法（第六批 #1538 时已核），无需改动 | ✅ 基线已一致（2026-12-01） | — |
 - **2026-12-01** — 第八批测试与CI吸收（宗源令「继续吸收测试与CI批次10个PR」）：测试与CI桶 10 PR 全部收口——吸收 7（#1130 pacman 夹具精简（本地 pikaur/paru 断言同步清理）、#1344+#1437 unittest.mock 迁移 11 文件+移除 mock 依赖（同题去重）、#1358 brew instaa 断言、#1454 发布工作流（动作版本现代化）、#1474+#1523 no_memoize 隔离标记）、部分吸收 1（#1451 测试覆盖增量；README 整体替换/截图/生产代码覆盖率插桩不采纳，unittest.mock 未导入缺陷重写）、基线已一致 1（#1550+#1557 conftest 失效写法本仓已无）。全量回归 **2162 passed / 47 skipped**（净增 4 用例：script_parts 异常路径 + 版本回退 3 层；跳过数差异为本环境无 pacman/brew 所致；本轮执行环境重建，重装依赖后以系统 Python 3.12 + pytest 9.2 验证）。
+| #873（abdulniyaspm） | organize_commands 用 `yield from` 替代逐个 yield | ✅ 已吸收（2026-12-01） | thefuck/corrector.py |
+| #964（spidermanir） | dnf `uninstall` 误敲映射为 `remove`（原 PR 语法错误：列表未闭合且 misspelled_command 未定义，按意图重写为按词匹配替换） | ✅ 已吸收（2026-12-01，缺陷修复） | thefuck/rules/dnf_no_such_command.py + 测试 |
+| #987（aaditkamat） | brew 辅助函数从规则文件迁至 specific/brew.py（all_brew_commands，加 memoize）；保留本仓 Apple Silicon 路径与完整兜底清单；原 PR 新增的 test_brew.py 夹具语法错误且断言依赖本机环境，不采纳 | ✅ 已吸收（2026-12-01，部分测试不采纳） | thefuck/specific/brew.py、rules/brew_unknown_command.py + 测试导入 |
+| #995（haneybarg） | 调试日志只记录 TF_SHELL/TF_ALIAS/TF_SHELL_ALIASES，不再打印整个环境变量（防泄露+减噪） | ✅ 已吸收（2026-12-01） | thefuck/output_readers/rerun.py |
+| #1297（nkakonas） | 新规则 upper_to_lower_case：全大写命令且小写版是可执行文件时建议小写（priority 100）；原 PR 测试用 `cd`（shell 内建，不在可执行清单）会必挂，改用真实可执行文件用例 | ✅ 已吸收（2026-12-01，测试缺陷修复） | thefuck/rules/upper_to_lower_case.py + 测试 + README |
+| #1311（nkakonas） | 新规则 git_direct_commit：未暂存先 commit 时建议 `git add --all && ` 前缀（priority 900） | ✅ 已吸收（2026-12-01） | thefuck/rules/git_direct_commit.py + 测试 + README |
+| #1331（miska924） | git_clone_missing 抽出 is_expected_error 辅助函数降低圈复杂度（纯重构，行为不变） | ✅ 已吸收（2026-12-01） | thefuck/rules/git_clone_missing.py |
+- **2026-12-01** — 第九批重构吸收（宗源令「继续吸收重构批次7个PR收尾」）：重构桶 7 PR 全部收口——吸收 7（#873 yield from、#964 dnf uninstall→remove（原 PR 语法错误按意图重写）、#987 brew 辅助函数迁 specific/brew.py（保留本仓路径与完整兜底清单，原 PR 环境依赖测试不采纳）、#995 调试日志瘦身、#1297 upper_to_lower_case 新规则（原 PR 测试 cd 用例必挂已修）、#1311 git_direct_commit 新规则、#1331 圈复杂度重构）。全量回归 **2176 passed / 47 skipped**（净增 14 用例：新规则 10+3、dnf 映射 1）。**分诊矩阵 156 个 PR 至此全部收口**。

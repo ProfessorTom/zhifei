@@ -30,6 +30,10 @@ def _get_operations():
 
 @sudo_support
 def get_new_command(command):
+    # Absorbed from upstream #964 (author spidermanir): `uninstall` is a
+    # common misspelling of the dnf operation `remove`.
+    if 'uninstall' in command.script.split():
+        return command.script.replace('uninstall', 'remove')
     misspelled_command = regex.findall(command.output)[0]
     return replace_command(command, misspelled_command, _get_operations())
 
